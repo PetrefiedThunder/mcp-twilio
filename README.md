@@ -1,29 +1,58 @@
 # mcp-twilio
 
-MCP server for [Twilio](https://twilio.com) — send SMS, make calls, phone lookup. Requires Twilio account.
+Send SMS messages, make phone calls, and look up phone numbers via Twilio.
 
 ## Tools
 
 | Tool | Description |
 |------|-------------|
-| `send_sms` | Send SMS messages |
-| `list_messages` | List recent messages with filters |
-| `make_call` | Initiate phone calls with TwiML |
-| `lookup_phone` | Look up phone number info (carrier, type) |
-| `get_account` | Get account info and balance |
+| `send_sms` | Send an SMS message via Twilio. |
+| `list_messages` | List recent SMS messages. |
+| `make_call` | Initiate a phone call via Twilio. |
+| `lookup_phone` | Look up information about a phone number. |
+| `get_account` | Get Twilio account info and balance. |
 
-## Setup
+## Configuration
 
-```
-TWILIO_ACCOUNT_SID=your_sid
-TWILIO_AUTH_TOKEN=your_token
-TWILIO_FROM_NUMBER=+15551234567  # optional default sender
-```
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `TWILIO_ACCOUNT_SID` | Yes | Twilio Account SID |
+| `TWILIO_AUTH_TOKEN` | Yes | Twilio Auth Token |
+| `TWILIO_FROM_NUMBER` | Yes | Default sender phone number |
 
-## Install
+## Installation
 
 ```bash
-npm install && npm run build
+git clone https://github.com/PetrefiedThunder/mcp-twilio.git
+cd mcp-twilio
+npm install
+npm run build
+```
+
+## Usage with Claude Desktop
+
+Add to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "twilio": {
+      "command": "node",
+      "args": ["/path/to/mcp-twilio/dist/index.js"],
+      "env": {
+        "TWILIO_ACCOUNT_SID": "your-twilio-account-sid",
+        "TWILIO_AUTH_TOKEN": "your-twilio-auth-token",
+        "TWILIO_FROM_NUMBER": "your-twilio-from-number"
+      }
+    }
+  }
+}
+```
+
+## Usage with npx
+
+```bash
+npx mcp-twilio
 ```
 
 ## License
